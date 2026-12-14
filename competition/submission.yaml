@@ -1,0 +1,62 @@
+schema: 1
+
+track: "ft-hf"
+partner_tracks: []
+title: "Tool-calling dataset prep, evaluation harness, and BASE benchmark on Qwen3-4B-Instruct-2507"
+description: "Adds submission/prep.py to filter NousResearch/hermes-function-calling-v1 (1,893 to 1,090 rows; 540 SFT, 400 SMPO, 150 Eval), submission/eval.py for format/JSON/tool-name evaluation, and sft.yaml/smpo.yaml configs. BASE eval on 100 samples achieved 99% clean format, 100% strict JSON parse rate, and 83% tool name exact match; SFT/SMPO did not complete due to a CUDA kernel image error in flash_attn_gpu.varlen_fwd."
+base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
+
+run:
+  command: "python submission/prep.py && python submission/eval.py"
+  config: "submission/sft.yaml"
+  gpus: 1
+  hardware: "A100"
+  minutes: null
+
+result:
+  metric: "tool_name_exact_match"
+  unit: "ratio"
+  baseline: 0.83
+  value: 0.83
+  repeats: 1
+  seed: null
+  conditions: "Qwen/Qwen3-4B-Instruct-2507 BASE on 100 eval samples from NousResearch/hermes-function-calling-v1 (clean format: 99/100, strict JSON parse: 100/100); SFT/SMPO blocked by cudaErrorNoKernelImageForDevice in flash_attn_gpu.varlen_fwd"
+  points:
+    - {label: "BASE n=100 tool name exact match", baseline: 0.83, value: 0.83}
+
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
+
+finetune:
+  checkpoint: ""
+  recipe: "submission/sft.yaml"
+  command: "halo launch sft submission/sft.yaml"
+  dataset: "NousResearch/hermes-function-calling-v1"
+  dataset_code: "submission/prep.py"
+  generated_with: []
+  eval_command: "python submission/eval.py"
+  eval_data: "NousResearch/hermes-function-calling-v1"
+  post: ""
+
+partner:
+  used: ""
+  url: ""
+  video: ""
+
+final_review: false
+trajectories: []
+builds_on:
+  - "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+  - "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1"
+  - "https://github.com/whitecircle/halo"
+writeup: ""
+artifacts: []
+agents: []
+notes: "Repository work branch: https://github.com/ajirza/halo-private.git (work). Hugging Face Space: https://huggingface.co/spaces/AJx64/WhiteCircle_Halo_Post_Training_Competition_Run. SFT hit RuntimeError (cudaErrorNoKernelImageForDevice in flash_attn_gpu.varlen_fwd) before completing training steps."
+limitations: "SFT and SMPO runs did not complete due to flash_attn_gpu.varlen_fwd cudaErrorNoKernelImageForDevice; results reflect verified BASE evaluation on 100 samples."
+extra:
+  model: "Qwen/Qwen3-4B-Instruct-2507"
