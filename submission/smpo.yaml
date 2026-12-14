@@ -1,0 +1,22 @@
+model_name_or_path: /workspace/repo/submission/output/qwen3-4b-schema-sft-merged
+dataset: /workspace/repo/submission/dataset/smpo_train.jsonl
+output_dir: /workspace/repo/submission/output/qwen3-4b-schema-smpo
+num_train_epochs: 1
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-5
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+max_length: 4096
+max_prompt_length: 3072
+bf16: true
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: all-linear
+save_strategy: epoch
+save_only_model: true
+logging_steps: 5
+report_to: none
