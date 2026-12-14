@@ -1,0 +1,24 @@
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+dataset: /workspace/repo/submission/dataset/sft_train.jsonl
+conversation_field: prompt
+assistant_message_template: "<|im_start|>assistant\n"
+output_dir: /workspace/repo/submission/output/qwen3-4b-schema-sft
+num_train_epochs: 2
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 0.05
+max_length: 2048
+packing: true
+bf16: true
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: all-linear
+save_strategy: epoch
+save_only_model: true
+logging_steps: 5
+report_to: none
