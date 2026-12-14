@@ -47,13 +47,13 @@ partner:
   url: ""
   video: ""
 
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
   - "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
   - "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1"
   - "https://github.com/whitecircle/halo"
-writeup: ""
+writeup: "https://huggingface.co/spaces/AJx64/WCCC-Halo-Comp-WriteUp"
 artifacts: []
 agents: []
 notes: "Repository work branch: https://github.com/ajirza/halo-private.git (work). Hugging Face Space: https://huggingface.co/spaces/AJx64/WhiteCircle_Halo_Post_Training_Competition_Run. SFT hit RuntimeError (cudaErrorNoKernelImageForDevice in flash_attn_gpu.varlen_fwd) before completing training steps."
