@@ -57,6 +57,6 @@ writeup: ""
 artifacts: []
 agents: []
 notes: "Repository work branch: https://github.com/ajirza/halo-private.git (work). Hugging Face Space: https://huggingface.co/spaces/AJx64/WhiteCircle_Halo_Post_Training_Competition_Run. SFT hit RuntimeError (cudaErrorNoKernelImageForDevice in flash_attn_gpu.varlen_fwd) before completing training steps."
-limitations: "SFT and SMPO runs did not complete due to flash_attn_gpu.varlen_fwd cudaErrorNoKernelImageForDevice; results reflect verified BASE evaluation on 100 samples."
+limitations: "Other commitments and a flash_attn_gpu.varlen_fwd cudaErrorNoKernelImageForDevice limited time before the deadline; SFT/SMPO did not complete and results cover a 1-repeat BASE run on 100 samples."
 extra:
   model: "Qwen/Qwen3-4B-Instruct-2507"
